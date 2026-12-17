@@ -1,10 +1,32 @@
-/* Custom Bespoke Styling for LSD Exam System - VKU Đà Nẵng */
+/* Custom Bespoke Styling for VKU Multi-Subject Study & Exam System */
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap');
 
 :root {
-  --primary-red: #b91c1c;
-  --primary-gold: #d97706;
-  --bg-slate: #f8fafc;
+  --subject-primary: #b91c1c;
+  --subject-dark: #7f1d1d;
+  --subject-soft: #fef2f2;
+  --subject-ring: rgba(185, 28, 28, 0.22);
+}
+
+body[data-subject="cnxhkh"] {
+  --subject-primary: #be123c;
+  --subject-dark: #881337;
+  --subject-soft: #fff1f2;
+  --subject-ring: rgba(190, 18, 60, 0.22);
+}
+
+body[data-subject="ktct"] {
+  --subject-primary: #1d4ed8;
+  --subject-dark: #1e3a8a;
+  --subject-soft: #eff6ff;
+  --subject-ring: rgba(29, 78, 216, 0.22);
+}
+
+body[data-subject="lsd"] {
+  --subject-primary: #b91c1c;
+  --subject-dark: #7f1d1d;
+  --subject-soft: #fef2f2;
+  --subject-ring: rgba(185, 28, 28, 0.22);
 }
 
 body {
@@ -18,7 +40,6 @@ body {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Glassmorphism & Cards */
 .glass-panel {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(12px);
@@ -26,17 +47,39 @@ body {
 }
 
 .hero-gradient {
-  background: linear-gradient(135deg, #991b1b 0%, #b91c1c 45%, #7f1d1d 100%);
+  background: linear-gradient(135deg, var(--subject-dark) 0%, var(--subject-primary) 55%, var(--subject-dark) 100%);
+  transition: background 0.35s ease;
 }
 
-.hero-pattern {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-  background-size: 20px 20px;
+.subject-accent-bg {
+  background-color: var(--subject-primary);
 }
 
-/* Smooth Transitions */
+.subject-accent-text {
+  color: var(--subject-primary);
+}
+
 .smooth-transition {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Subject Switcher Cards */
+.subject-pill {
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.subject-pill:hover {
+  border-color: var(--subject-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.subject-pill.active {
+  border-color: var(--subject-primary);
+  background: var(--subject-soft);
+  box-shadow: 0 0 0 2px var(--subject-ring);
 }
 
 /* Option Button States */
@@ -47,16 +90,16 @@ body {
 }
 
 .option-btn:hover:not(:disabled) {
-  border-color: #dc2626;
-  background-color: #fef2f2;
+  border-color: var(--subject-primary);
+  background-color: var(--subject-soft);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.08);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 .option-btn.selected {
-  border-color: #b91c1c;
-  background-color: #fff1f2;
-  box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.2);
+  border-color: var(--subject-primary);
+  background-color: var(--subject-soft);
+  box-shadow: 0 0 0 2px var(--subject-ring);
 }
 
 /* Review Mode Options */
@@ -81,11 +124,6 @@ body {
   transform: scale(1.08);
 }
 
-.palette-btn.current {
-  outline: 2.5px solid #dc2626;
-  outline-offset: 2px;
-}
-
 /* Floating Timer Pulse */
 @keyframes urgent-pulse {
   0%, 100% {
@@ -100,6 +138,16 @@ body {
 
 .timer-urgent {
   animation: urgent-pulse 1.2s infinite ease-in-out;
+}
+
+/* Flashcard Flip */
+.flashcard-card {
+  min-height: 290px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.flashcard-card:hover {
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
 }
 
 /* Scrollbar styling */
@@ -123,7 +171,7 @@ body {
 
 /* Print Styles */
 @media print {
-  header, .no-print, #timer-container, #palette-container, #action-bar {
+  header, .no-print, #timer-container, #palette-column, #subject-switcher-bar {
     display: none !important;
   }
 
@@ -131,16 +179,5 @@ body {
     background: white;
     color: black;
     font-size: 12pt;
-  }
-
-  .print-page {
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  .page-break {
-    page-break-before: always;
   }
 }
